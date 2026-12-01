@@ -169,14 +169,20 @@ function scoreTable(items) {
       "Todavía no hay puntuaciones registradas para esta versión.",
     );
   const showReplays = items.some((row) => row.replayId);
-  const precision = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 4 });
-  const rows = items.map((s, index) => `<tr>
+  const precision = new Intl.NumberFormat("es-CO", {
+    maximumFractionDigits: 4,
+  });
+  const rows = items
+    .map(
+      (s, index) => `<tr>
     <td>${num(index + 1)}</td><td><a class="text-link" href="${esc(href("profile", s.userId))}">${esc(s.username)}</a></td>
     <td class="tabular">${num(s.score)}</td><td class="tabular">${precision.format(s.accuracy)} %</td>
     <td>${num(s.maxCombo)}</td><td>${num(s.hits)} / ${num(s.misses)}</td>
     <td>${esc(Array.isArray(s.modifiers) ? s.modifiers.join(", ") || "—" : s.modifiers || "—")}</td>
     <td>${esc(s.gameVersion) || "—"}</td><td>${esc(date(s.createdAt))}</td>
-    ${showReplays ? `<td>${esc(s.replayId) || "—"}</td>` : ""}</tr>`).join("");
+    ${showReplays ? `<td>${esc(s.replayId) || "—"}</td>` : ""}</tr>`,
+    )
+    .join("");
   return `<p class="hint">Mejor partida de cada jugador sin modificadores.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Clasificación por puntuación"><table>
     <thead><tr><th scope="col">Puesto</th><th scope="col">Jugador</th><th scope="col">Puntos</th><th scope="col">Precisión</th><th scope="col">Combo máx.</th><th scope="col">Aciertos / fallos</th><th scope="col">Modificadores</th><th scope="col">Juego</th><th scope="col">Fecha UTC</th>${showReplays ? '<th scope="col">Repetición</th>' : ""}</tr></thead>
     <tbody>${rows}</tbody></table></div>`;
@@ -220,7 +226,10 @@ async function level(id, query, leaderboardOnly, signal) {
   if (!leaderboardOnly) levelActions(id, owner, signal);
   const target = document.getElementById("board");
   if (ver.rankable === false) {
-    target.innerHTML = state("Versión sin clasificación", "Puedes jugar este mapa. Su tipo de notas aún no admite puntuaciones mundiales.");
+    target.innerHTML = state(
+      "Versión sin clasificación",
+      "Puedes jugar este mapa. Su tipo de notas aún no admite puntuaciones mundiales.",
+    );
     return;
   }
   async function refresh() {
@@ -312,13 +321,23 @@ async function profile(id, signal) {
   main.querySelectorAll("[data-remove-hidden]").forEach((button) => {
     const item = hidden[Number(button.dataset.removeHidden)];
     button.onclick = async () => {
-      if (!window.confirm(`¿Eliminar el nivel «${item.title}» y todas sus versiones?`)) return;
+      if (
+        !window.confirm(
+          `¿Eliminar el nivel «${item.title}» y todas sus versiones?`,
+        )
+      )
+        return;
       button.disabled = true;
       try {
         await api(`/levels/${encode(item.id)}`, { method: "DELETE", signal });
         await profile(id, signal);
       } catch (error) {
-        if (!signal.aborted) note(document.getElementById("hidden-feedback"), error.message, "error");
+        if (!signal.aborted)
+          note(
+            document.getElementById("hidden-feedback"),
+            error.message,
+            "error",
+          );
         button.disabled = false;
       }
     };

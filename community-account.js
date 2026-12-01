@@ -236,7 +236,7 @@ async function publish(id, signal) {
     <label>Descripción<textarea name="description" maxlength="2000">${esc(previous.description)}</textarea></label>
     <div class="pair"><label>BPM<input type="number" name="bpm" step="any" min="1" max="1500" required value="${esc(previous.bpm)}"></label>
     <label>Dificultad<select name="difficulty" required>${options(difficulty, previous.difficulty || "normal")}</select></label></div>
-    <label>Paquete del nivel<input type="file" name="archive" required accept=".zip,application/zip"><span class="hint">Un nivel por ZIP. Máximo ${bytes(cfg.maxLevelBytes)}.</span></label>
+    <label>Paquete del nivel<input type="file" name="archive" required accept=".zip,application/zip"><span class="hint">Incluye levelinfo.txt, chart, efectos y audio en un ZIP de hasta ${bytes(cfg.maxLevelBytes)}. Se admiten escenarios de datos con recursos locales.</span></label>
     <label>Portada (opcional)<input type="file" name="cover" accept="image/png,image/jpeg,.png,.jpg,.jpeg"><span class="hint">PNG o JPEG, hasta ${bytes(cfg.maxCoverBytes)}.</span></label></fieldset>
     <progress hidden max="100" value="0" aria-label="Progreso de la publicación"></progress>
     <p class="feedback" role="status"></p>
