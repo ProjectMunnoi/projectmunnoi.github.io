@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "yarm-community",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "yarm-community", "database_id": "00000000-0000-4000-8000-000000000001", "migrations_dir": "migrations" }],
+  "kv_namespaces": [{ "binding": "BLOBS", "id": "00000000000000000000000000000001" }],
+  "triggers": { "crons": ["17 * * * *"] },
+  "vars": {
+    "PORTAL_ORIGIN": "http://127.0.0.1:4173",
+    "TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+    "MAX_LEVEL_BYTES": "50000000",
+    "MAX_COVER_BYTES": "2000000",
+    "USER_BYTES": "125000000",
+    "STORAGE_BYTES": "600000000",
+    "DAILY_API_LIMIT": "15000",
+    "DAILY_STORAGE_READS": "50000",
+    "DAILY_STORAGE_WRITES": "700",
+    "DAILY_STORAGE_DELETES": "800"
+  }
+}

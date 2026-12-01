@@ -1,0 +1,14 @@
+{
+  "name": "yarm-community-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8787",
+    "migrate:local": "wrangler d1 migrations apply DB --local",
+    "test": "node --test test/*.mjs",
+    "provision": "node scripts/provision.mjs"
+  },
+  "devDependencies": { "wrangler": "4.170.0" }
+}

@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+*.local.json
+backend/wrangler.production.json
+backend/.artifacts/
