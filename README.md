@@ -35,6 +35,27 @@ Antes de jugar, Unity solicita una partida asociada al usuario y a una versión 
 
 El registro de puntuaciones conserva el histograma, la versión del juego, el identificador de repetición opcional y `verification=summary-v1`. Un cliente modificado aún puede construir un histograma plausible. El siguiente nivel de verificación requiere reproducir entradas temporizadas contra el chart en el servidor y registrar su veredicto. Los resultados actuales acreditan consistencia del resumen.
 
+### Contrato HTTP
+
+Todas las rutas de la tabla parten de `/api`. Las operaciones que requieren una cuenta leen `Authorization: Bearer <token>`. Los datos de formulario se envían como JSON. Los errores de la aplicación devuelven un estado HTTP y un mensaje en el campo `error`.
+
+| Operación | Ruta | Acceso |
+| --- | --- | --- |
+| Estado y límites | `GET /health`, `GET /config` | Público |
+| Crear cuenta, iniciar y cerrar sesión | `POST /auth/register`, `POST /auth/login`, `POST /auth/logout` | Turnstile para las dos primeras, sesión para la última |
+| Autorizar y canjear el acceso de Unity | `POST /auth/connect`, `POST /auth/exchange` | Jugador en el navegador y secreto de un solo uso en el dispositivo |
+| Cuenta actual y perfil público | `GET /me`, `GET /profiles/{id}` | Sesión para la cuenta actual |
+| Buscar un nivel y consultar versiones | `GET /levels`, `GET /levels/{id}` | Público |
+| Descargar ZIP o portada | `GET /levels/{id}/versions/{v}/download` o `/cover` | Público |
+| Reservar espacio y publicar una versión | `POST /uploads`, `PUT /uploads/{id}/package`, `PUT /uploads/{id}/cover`, `POST /uploads/{id}/publish` | Autor |
+| Retirar o denunciar un nivel | `DELETE /levels/{id}`, `POST /levels/{id}/reports` | Autor para retirar, jugador para denunciar |
+| Abrir partida y enviar sus juicios | `POST /runs`, `POST /runs/{id}/score` | Jugador |
+| Consultar los 100 mejores resultados | `GET /levels/{id}/versions/{v}/ranking` | Público |
+| Ver y resolver denuncias | `GET /admin/reports`, `PATCH /admin/reports/{id}` | Moderador o administrador |
+| Consultar el consumo del mes | `GET /admin/metrics` | Administrador |
+
+El catálogo acepta `q`, `author`, `difficulty`, `minBpm`, `maxBpm`, `sort` y `offset`. Devuelve páginas de hasta 24 niveles con `items` y `hasMore`. La reserva contiene `title`, `description`, `bpm`, `difficulty`, `size`, `sha256`, `coverSize` y `coverType`. Para una actualización se incluye el `levelId` anterior. Cada PUT envía los bytes directamente con el tamaño declarado en la reserva. Tanto el ZIP como la portada de una versión publicada son inmutables.
+
 ## Límites y costes
 
 | Límite inicial | Valor |
@@ -55,7 +76,7 @@ Coste incremental previsto de este despliegue dentro del plan gratuito **USD 0**
 
 ## Operación
 
-La copia local utiliza Node 24. Wrangler está fijado en el proyecto. Las variables privadas locales y el archivo de configuración generado para producción están excluidos de Git. `_config.yml` excluye el backend de la publicación de Pages.
+Se verificó el despliegue con Node 24.22.3, Wrangler 4.170.0 y GitHub CLI 2.106.0. Wrangler está fijado en el proyecto. Las variables privadas locales y el archivo de configuración generado para producción están excluidos de Git. `_config.yml` excluye el backend de la publicación de Pages.
 
 Desde `backend`, prepara y arranca el entorno local con Node 22.12 o posterior.
 
@@ -74,7 +95,7 @@ Cada primera cuenta nace con rol de jugador. Un operador con acceso a D1 puede a
 
 La auditoría HTTP en producción se lanza con `node scripts/smoke.mjs --remote`. `--boundary` añade una transferencia de 50 MB. El operador necesita acceso a D1 para crear y retirar dos identidades QA efímeras. Las cuentas de prueba remotas evalúan las rutas autenticadas sin automatizar un reto humano de Turnstile. El script sólo limpia los identificadores que creó en esa invocación.
 
-El SDK de Unity reside en `Assets/YarmCommunity` del proyecto del juego. Incluye una entrada en el menú, un componente reutilizable y un adaptador de resultados para `GManager`. La dirección de producción se obtiene del JSON público de descubrimiento.
+El SDK de Unity reside en `Assets/YarmCommunity` del proyecto del juego. Desde **Inicio → Comunidad** se puede conectar la cuenta, instalar una versión y jugarla desde **Instalados**. El juego conserva un recibo local asociado al nivel y su versión. En una partida clasificada comprueba el contenido cargado y envía los juicios de `GManager` al terminar. La dirección de producción se obtiene del JSON público de descubrimiento.
 
 ## Informe de verificación · 1 de diciembre de 2026
 
@@ -86,5 +107,6 @@ El SDK de Unity reside en `Assets/YarmCommunity` del proyecto del juego. Incluye
 | Puntuaciones y moderación | Un envío válido registró 1 000 000 de puntos. El Worker rechazó el segundo envío de la misma partida y una distribución imposible de juicios. Ocultar el nivel devolvió 404 en su descarga. Restaurarlo restituyó el acceso. |
 | Cuotas y contenido | Las pruebas automatizadas comprueban las reservas concurrentes contra las cuotas global e individual, la liberación de espacio después del borrado, los hashes, los formatos de archivo y las diferencias de puntuación por modo. Se validaron tres exportaciones existentes de YARM. |
 | Unity 6000.3.8f1 | El ensamblado compiló en el proyecto. Un reproductor de prueba Windows x64 compilado con IL2CPP y stripping alto completó el enlace de cuenta, la publicación, la descarga con progreso, la reutilización de la caché y el ranking contra workerd local. |
+| Menú y gameplay de YARM | En Play Mode se pulsó el botón real de Comunidad, se instaló la versión del catálogo y se abrió mediante el cargador del juego. Al terminar un mapa de dos notas con dos fallos, el ranking local recibió una fila con cero puntos y versión de YARM 0.0.3. |
 
 Los datos de prueba de producción se retiraron. El propietario dejó la asignación de la primera cuenta administradora para más adelante. La distribución de una nueva versión del juego a los jugadores queda a cargo del proceso de lanzamiento del proyecto.
