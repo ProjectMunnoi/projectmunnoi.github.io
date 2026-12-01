@@ -1,19 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YARM — Community</title>
-<style>
-:root{color-scheme:dark;--accent:#b5f45e;--bg:#101113;--muted:#a6a8ae}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f4f4;font:16px system-ui,sans-serif}header,main,footer{max-width:1080px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303137}header strong{letter-spacing:.15em}small{color:var(--muted)}.status{color:var(--accent);font-size:.8rem}.hero{padding:75px 0 48px}h1{font-size:clamp(64px,13vw,132px);letter-spacing:-.08em;line-height:.9;margin:12px 0}h2{font-size:1.1rem}p{color:var(--muted);line-height:1.6}.tag{font-size:.75rem;letter-spacing:.14em;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.panel{border:1px solid #34363b;padding:22px;border-radius:8px;background:#17191c}.panel p{font-size:.9rem}button{border:0;border-radius:5px;background:var(--accent);color:#101113;font-weight:700;padding:12px 20px;cursor:pointer}button:focus-visible{outline:2px solid white;outline-offset:4px}#result{min-height:28px;color:var(--accent)}footer{border-top:1px solid #303137;margin-top:45px;font-size:.85rem;color:var(--muted)}
-</style>
-</head>
-<body>
-<header><strong>YARM / COMMUNITY</strong><span class="status">● PROTOTIPO</span></header>
-<main>
-<section class="hero"><span class="tag">YET ANOTHER RHYTHM MANIA</span><h1>YARM.</h1><p>Un espacio para crear, compartir y competir. Bienvenido al prototipo del portal comunitario.</p><button id="test" type="button">Probar funcionamiento</button><p id="result" role="status" aria-live="polite"></p></section>
-<section><h2>Próximamente</h2><div class="grid"><article class="panel"><span class="tag">01 / NIVELES</span><h2>Explora niveles</h2><p>Descubre mapas personalizados de la comunidad.</p></article><article class="panel"><span class="tag">02 / RANKINGS</span><h2>Compite</h2><p>Consulta clasificaciones mundiales por nivel.</p></article><article class="panel"><span class="tag">03 / CREADORES</span><h2>Publica tus mapas</h2><p>Comparte tus creaciones con otros jugadores.</p></article></div></section>
-</main>
-<footer>YARM · Página de prueba. Sin base de datos ni servicios en línea conectados.</footer>
-<script>document.getElementById('test').addEventListener('click',()=>{document.getElementById('result').textContent='✓ HTML, CSS y JavaScript funcionando correctamente.';});</script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0f10" />
+    <meta
+      name="description"
+      content="Descubre, publica y juega niveles creados por la comunidad de Yet Another Rhythm Mania. Consulta las clasificaciones de cada versión."
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' https: http://localhost:* http://127.0.0.1:*; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; font-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <title>YARM Community · Yet Another Rhythm Mania</title>
+    <link rel="icon" href="assets/mark.png" type="image/png" />
+    <link
+      rel="preload"
+      href="assets/SpaceGrotesk.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="community.css" />
+    <script defer src="community-config.js"></script>
+    <script type="module" src="community.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Saltar al contenido</a>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="brand" href="#/" aria-label="YARM Community, inicio"
+          ><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span
+          ><strong>YARM</strong><span class="brand-rule"></span
+          ><span class="brand-sub">Community</span></a
+        >
+        <nav class="main-nav" aria-label="Navegación principal">
+          <a href="#/" data-nav="home">Inicio</a
+          ><a href="#/explore" data-nav="explore">Explorar</a
+          ><a href="#/rankings" data-nav="rankings">Rankings</a>
+        </nav>
+        <div id="account-nav" class="mast-actions">
+          <a class="btn quiet small" href="#/publish"
+            ><span aria-hidden="true">＋</span> Publicar</a
+          ><a class="btn light small" href="#/auth">Entrar</a>
+        </div>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <noscript
+        >Activa JavaScript para explorar los niveles y consultar las
+        clasificaciones.</noscript
+      >
+    </main>
+    <footer class="site-footer">
+      <div>
+        <a class="footer-brand" href="#/">YARM<span>.</span></a
+        ><span>Yet Another Rhythm Mania</span>
+      </div>
+      <nav aria-label="Enlaces del pie">
+        <a href="#/explore">Niveles</a><a href="#/rankings">Rankings</a
+        ><a href="#/publish">Publicar</a>
+      </nav>
+    </footer>
+    <template id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="signal" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i
+            ></span>
+            Yet Another Rhythm Mania
+          </p>
+          <h1>El ritmo<br />lo marcas <em>tú.</em></h1>
+          <p class="lede">
+            Descubre niveles de la comunidad, publica tus propios mapas y
+            compite por la mejor puntuación.
+          </p>
+          <div class="controls">
+            <a class="btn lime" href="#/explore"
+              ><span aria-hidden="true" class="play-icon"></span> Explorar
+              niveles</a
+            ><a class="btn outline" href="#/rankings"
+              ><span aria-hidden="true" class="podium-icon"></span> Ver
+              rankings</a
+            >
+          </div>
+        </div>
+        <div class="pressing" aria-hidden="true">
+          <div class="sleeve">
+            <div class="sleeve-image"></div>
+            <div class="sleeve-track"></div>
+            <div class="sleeve-logo">YARM<span>.</span></div>
+          </div>
+          <div class="disc">
+            <div class="label">
+              <span class="label-strokes"><i></i><i></i><i></i></span><b>YARM</b
+              ><i class="spindle"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="home-catalog section-space" aria-labelledby="fresh-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow muted">Catálogo</p>
+            <h2 id="fresh-title">Últimos niveles</h2>
+          </div>
+          <a class="text-link" href="#/explore">Ver catálogo</a>
+        </div>
+        <div id="discovery" class="results" aria-live="polite"></div>
+      </section>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+exclude:
+  - backend
+  - README.md
+  - docs
