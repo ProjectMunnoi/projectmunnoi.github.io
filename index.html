@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YARM — Community</title>
+<style>
+:root{color-scheme:dark;--accent:#b5f45e;--bg:#101113;--muted:#a6a8ae}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f4f4;font:16px system-ui,sans-serif}header,main,footer{max-width:1080px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303137}header strong{letter-spacing:.15em}small{color:var(--muted)}.status{color:var(--accent);font-size:.8rem}.hero{padding:75px 0 48px}h1{font-size:clamp(64px,13vw,132px);letter-spacing:-.08em;line-height:.9;margin:12px 0}h2{font-size:1.1rem}p{color:var(--muted);line-height:1.6}.tag{font-size:.75rem;letter-spacing:.14em;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.panel{border:1px solid #34363b;padding:22px;border-radius:8px;background:#17191c}.panel p{font-size:.9rem}button{border:0;border-radius:5px;background:var(--accent);color:#101113;font-weight:700;padding:12px 20px;cursor:pointer}button:focus-visible{outline:2px solid white;outline-offset:4px}#result{min-height:28px;color:var(--accent)}footer{border-top:1px solid #303137;margin-top:45px;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><strong>YARM / COMMUNITY</strong><span class="status">● PROTOTIPO</span></header>
+<main>
+<section class="hero"><span class="tag">YET ANOTHER RHYTHM MANIA</span><h1>YARM.</h1><p>Un espacio para crear, compartir y competir. Bienvenido al prototipo del portal comunitario.</p><button id="test" type="button">Probar funcionamiento</button><p id="result" role="status" aria-live="polite"></p></section>
+<section><h2>Próximamente</h2><div class="grid"><article class="panel"><span class="tag">01 / NIVELES</span><h2>Explora niveles</h2><p>Descubre mapas personalizados de la comunidad.</p></article><article class="panel"><span class="tag">02 / RANKINGS</span><h2>Compite</h2><p>Consulta clasificaciones mundiales por nivel.</p></article><article class="panel"><span class="tag">03 / CREADORES</span><h2>Publica tus mapas</h2><p>Comparte tus creaciones con otros jugadores.</p></article></div></section>
+</main>
+<footer>YARM · Página de prueba. Sin base de datos ni servicios en línea conectados.</footer>
+<script>document.getElementById('test').addEventListener('click',()=>{document.getElementById('result').textContent='✓ HTML, CSS y JavaScript funcionando correctamente.';});</script>
+</body></html>
